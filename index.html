@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOAD — File Uploader</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">LOAD<span class="logo-dot">.</span></div>
+    <div class="header-meta">
+      <span class="meta-label">STORAGE</span>
+      <div class="storage-track">
+        <div class="storage-bar" id="storageBar"></div>
+      </div>
+      <span class="storage-text" id="storageText">0 / 500 MB</span>
+    </div>
+  </header>
+
+  <!-- DROP ZONE -->
+  <div class="dropzone" id="dropzone">
+    <input type="file" id="fileInput" multiple hidden />
+
+    <div class="dz-idle" id="dzIdle">
+      <div class="dz-cross">
+        <div class="cross-h"></div>
+        <div class="cross-v"></div>
+        <div class="cross-center">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+      </div>
+      <div class="dz-text">
+        <h1 class="dz-title">DROP FILES<br/>HERE</h1>
+        <p class="dz-or">— OR —</p>
+        <button class="dz-browse" id="browseBtn">BROWSE FILES</button>
+      </div>
+      <div class="dz-meta">
+        <span>MAX 100MB PER FILE</span>
+        <span class="meta-sep">|</span>
+        <span>ANY FORMAT</span>
+      </div>
+    </div>
+
+    <div class="dz-active" id="dzActive">
+      <div class="active-frame">
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+        <div class="active-icon">↓</div>
+        <p class="active-text">RELEASE</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- QUEUE -->
+    <div class="panel" id="queuePanel" hidden>
+      <div class="panel-header">
+        <span class="panel-title">UPLOADING</span>
+        <span class="panel-count" id="queueCount">0</span>
+        <button class="kill-btn" id="cancelAll">KILL ALL</button>
+      </div>
+      <div class="queue-list" id="queueList"></div>
+    </div>
+
+    <!-- FILES -->
+    <div class="panel" id="filesPanel" hidden>
+      <div class="panel-header">
+        <span class="panel-title">FILES</span>
+        <span class="panel-count" id="filesCount">0</span>
+        <div class="view-btns">
+          <button class="vbtn active" id="gridBtn">▦</button>
+          <button class="vbtn" id="listBtn">≡</button>
+        </div>
+        <button class="kill-btn" id="clearAll">PURGE</button>
+      </div>
+      <div class="files-grid" id="filesGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" id="modal">
+      <button class="modal-x" id="modalClose">✕</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-info" id="modalInfo"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
